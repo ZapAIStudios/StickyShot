@@ -18,6 +18,7 @@ The screenshot preview in the corner of a Mac disappears after about five second
   - Open your screenshots folder.
   - Start at login.
 - It replaces the built-in macOS preview so you never see two. Quitting StickyShot brings the built-in one back.
+- If StickyShot isn't running (after a restart without Start at Login, a crash or a force quit), a tiny background helper brings the built-in preview back within seconds, so you're never left with no preview at all. macOS lists it under **System Settings → General → Login Items** as StickyShot.
 - Screenshots still save where macOS normally puts them. StickyShot never moves or edits them.
 - It never connects to the internet and collects no data.
 
@@ -32,13 +33,14 @@ Requires macOS 13 Ventura or later and runs on both Apple silicon and Intel Macs
    - **macOS 13 or 14:** right-click StickyShot in Applications, choose **Open**, then click **Open** again.
 
    You only have to do this once.
-4. A camera viewfinder icon appears in the menu bar. Take a screenshot (⌘⇧3, ⌘⇧4 or ⌘⇧5) to try it out.
+4. macOS may show a "Background Items Added" notice. That's StickyShot's helper that restores the built-in preview when StickyShot isn't running.
+5. A camera viewfinder icon appears in the menu bar. Take a screenshot (⌘⇧3, ⌘⇧4 or ⌘⇧5) to try it out.
 
 To have it start every time you log in, click the menu bar icon and choose **Start at Login**.
 
 ## Uninstall
 
-Click the menu bar icon and choose **Quit StickyShot**, then drag the app from Applications to the Trash. Quitting puts the built-in macOS preview back.
+Click the menu bar icon and choose **Quit StickyShot**, then drag the app from Applications to the Trash. Quitting puts the built-in macOS preview back, and the background helper goes with the app.
 
 ## Build it yourself
 

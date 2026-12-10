@@ -26,6 +26,11 @@ lipo -create build/StickyShot-arm64 build/StickyShot-x86_64 -output "$APP/Conten
 
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/"
+# The guard puts the built-in preview back whenever StickyShot is not running.
+mkdir -p "$APP/Contents/Library/LaunchAgents"
+cp Resources/com.zapaistudios.stickyshot.guard.plist "$APP/Contents/Library/LaunchAgents/"
+cp Resources/restore-thumbnail.sh "$APP/Contents/Resources/"
+chmod +x "$APP/Contents/Resources/restore-thumbnail.sh"
 
 # Ad-hoc signature: free, but macOS asks people to confirm the first launch.
 codesign --force --deep --sign - "$APP"

@@ -455,6 +455,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return menu
         }
         apply()
+        installGuard()
+    }
+
+    /// Registers a small background agent that puts the built-in macOS preview back whenever
+    /// StickyShot isn't running, for example after a restart without Start at Login, a crash
+    /// or a force quit. Otherwise screenshots would show no preview at all until StickyShot opens.
+    private func installGuard() {
+        let guardAgent = SMAppService.agent(plistName: "com.zapaistudios.stickyshot.guard.plist")
+        guard guardAgent.status != .enabled else { return }
+        do { try guardAgent.register() } catch { NSLog("StickyShot guard not registered: \(error)") }
     }
 
     /// Opening StickyShot again (from Applications, Spotlight or Launchpad) shows its menu at the
